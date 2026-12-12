@@ -1,0 +1,11 @@
+{
+  "name": "ho-chieu-so-san-pham",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trang web giới thiệu sản phẩm dạng Hộ chiếu số sản phẩm (Digital Product Passport) qua mã QR, triển khai trên GitHub Pages.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs"
+  }
+}
