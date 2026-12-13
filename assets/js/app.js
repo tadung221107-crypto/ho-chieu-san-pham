@@ -54,7 +54,7 @@ function renderNotFound(notFoundId) {
     <section class="not-found" aria-labelledby="not-found-title">
       <p class="not-found__code">Mã tra cứu: <code>${escapeHtml(notFoundId)}</code></p>
       <h1 id="not-found-title">Không tìm thấy hộ chiếu sản phẩm</h1>
-      <p>Mã QR này không khớp với dữ liệu sản phẩm hiện có. Vui lòng kiểm tra lại tem QR trên bao bì hoặc xem hộ chiếu sản phẩm mẫu bên dưới.</p>
+      <p>Mã QR này không khớp với dữ liệu sản phẩm hiện có. Vui lòng kiểm tra lại tem QR trên bao bì hoặc xem hộ chiếu sản phẩm bên dưới.</p>
       <a class="btn btn--primary" href="./">Xem hộ chiếu sản phẩm mặc định</a>
     </section>
   `;
@@ -99,14 +99,14 @@ function renderGallery(product) {
 }
 
 function renderProduct(product) {
-  document.title = `${product.name} · ${siteConfig.passportSystemName}`;
+  document.title = `${product.name} · ${siteConfig.brandName} — ${siteConfig.passportSystemName}`;
 
   const brandEl = $('#brand-name');
   if (brandEl) brandEl.textContent = siteConfig.brandName;
 
   const demoBar = $('#demo-banner');
   if (demoBar) {
-    if (siteConfig.showDemoBanner) {
+    if (siteConfig.showDemoBanner && siteConfig.demoBannerText) {
       demoBar.hidden = false;
       $('#demo-banner-text').textContent = siteConfig.demoBannerText;
     } else {
@@ -147,16 +147,18 @@ function renderProduct(product) {
         <div class="material-item__bar" aria-hidden="true">
           <span style="width: ${Math.max(0, Math.min(100, Number(item.percent) || 0))}%"></span>
         </div>
-        <p class="material-item__meta">Nguồn gốc: ${escapeHtml(item.origin)}</p>
+        ${item.origin ? `<p class="material-item__meta">Nguồn gốc: ${escapeHtml(item.origin)}</p>` : ''}
         ${item.note ? `<p class="material-item__note">${escapeHtml(item.note)}</p>` : ''}
       </li>
     `
     )
     .join('');
 
-  const journeyHtml = (product.journey || [])
-    .map(
-      (step) => `
+  const hasJourney = Array.isArray(product.journey) && product.journey.length > 0;
+  const journeyHtml = hasJourney
+    ? product.journey
+        .map(
+          (step) => `
       <li class="timeline__item">
         <div class="timeline__marker" aria-hidden="true"></div>
         <div class="timeline__body">
@@ -170,12 +172,16 @@ function renderProduct(product) {
         </div>
       </li>
     `
-    )
-    .join('');
+        )
+        .join('')
+    : '';
 
-  const certificatesHtml = (product.certificates || [])
-    .map(
-      (cert, idx) => `
+  const hasCertCards = Array.isArray(product.certificates) && product.certificates.length > 0;
+  const hasCertSection = hasCertCards || Boolean(product.certificatesNotice);
+  const certificatesHtml = hasCertCards
+    ? product.certificates
+        .map(
+          (cert) => `
       <article class="cert-card">
         <button
           type="button"
@@ -197,11 +203,74 @@ function renderProduct(product) {
         </div>
       </article>
     `
-    )
-    .join('');
+        )
+        .join('')
+    : '';
+
+  const care = product.careAndSustainability;
+  const hasCare =
+    care &&
+    ((care.usage && care.usage.length) ||
+      (care.storage && care.storage.length) ||
+      (care.recycling && care.recycling.length));
 
   const renderBulletList = (items = []) =>
     `<ul class="care-list">${items.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`;
+
+  const navItems = [
+    { href: '#tong-quan', label: 'Tổng quan' },
+    { href: '#thanh-phan', label: 'Thành phần' },
+    ...(hasJourney ? [{ href: '#hanh-trinh', label: 'Hành trình' }] : []),
+    ...(hasCertSection ? [{ href: '#chung-nhan', label: 'Chứng nhận' }] : []),
+    ...(hasCare ? [{ href: '#su-dung', label: 'Sử dụng & Tái chế' }] : []),
+    { href: '#lien-he', label: 'Liên hệ' }
+  ];
+
+  const navHtml = navItems
+    .map((item) => `<a href="${item.href}">${escapeHtml(item.label)}</a>`)
+    .join('');
+
+  const contactRows = [];
+  if (product.contact?.company) {
+    contactRows.push(`
+      <div>
+        <dt>Đơn vị phát hành</dt>
+        <dd>${escapeHtml(product.contact.company)}</dd>
+      </div>
+    `);
+  }
+  if (product.contact?.address) {
+    contactRows.push(`
+      <div>
+        <dt>Địa chỉ</dt>
+        <dd>${escapeHtml(product.contact.address)}</dd>
+      </div>
+    `);
+  }
+  if (product.contact?.hotline) {
+    contactRows.push(`
+      <div>
+        <dt>Hotline</dt>
+        <dd><a href="tel:${escapeHtml(product.contact.hotline.replaceAll(/\s+/g, ''))}">${escapeHtml(product.contact.hotline)}</a></dd>
+      </div>
+    `);
+  }
+  if (product.contact?.email) {
+    contactRows.push(`
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:${escapeHtml(product.contact.email)}">${escapeHtml(product.contact.email)}</a></dd>
+      </div>
+    `);
+  }
+  if (product.contact?.website) {
+    contactRows.push(`
+      <div>
+        <dt>Website</dt>
+        <dd><a href="${escapeHtml(product.contact.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(product.contact.website)}</a></dd>
+      </div>
+    `);
+  }
 
   const main = $('#passport-app');
   main.innerHTML = `
@@ -249,12 +318,7 @@ function renderProduct(product) {
 
       <div class="passport-details">
         <nav class="section-nav" aria-label="Điều hướng nhanh các mục hộ chiếu">
-          <a href="#tong-quan">Tổng quan</a>
-          <a href="#thanh-phan">Thành phần</a>
-          <a href="#hanh-trinh">Hành trình</a>
-          <a href="#chung-nhan">Chứng nhận</a>
-          <a href="#su-dung">Sử dụng &amp; Tái chế</a>
-          <a href="#lien-he">Liên hệ</a>
+          ${navHtml}
         </nav>
 
         <section class="passport-section" id="tong-quan" aria-labelledby="heading-tong-quan">
@@ -278,59 +342,62 @@ function renderProduct(product) {
           }
         </section>
 
+        ${
+          hasJourney
+            ? `
         <section class="passport-section" id="hanh-trinh" aria-labelledby="heading-hanh-trinh">
           <h2 id="heading-hanh-trinh">Hành trình truy xuất nguồn gốc</h2>
           <p class="section-lead">Các mốc sản xuất, kiểm định và phát hành mã định danh của lô hàng này.</p>
           <ol class="timeline">${journeyHtml}</ol>
-        </section>
+        </section>`
+            : ''
+        }
 
+        ${
+          hasCertSection
+            ? `
         <section class="passport-section" id="chung-nhan" aria-labelledby="heading-chung-nhan">
           <h2 id="heading-chung-nhan">Chứng nhận &amp; Kiểm định</h2>
-          <p class="section-lead">Bấm vào từng ảnh chứng nhận để xem rõ chi tiết khi cần đối chiếu.</p>
-          <div class="cert-grid">${certificatesHtml}</div>
-        </section>
+          ${
+            hasCertCards
+              ? `<p class="section-lead">Bấm vào từng ảnh chứng nhận để xem rõ chi tiết khi cần đối chiếu.</p>
+                 <div class="cert-grid">${certificatesHtml}</div>`
+              : `<div class="pending-notice">${escapeHtml(product.certificatesNotice)}</div>`
+          }
+        </section>`
+            : ''
+        }
 
+        ${
+          hasCare
+            ? `
         <section class="passport-section" id="su-dung" aria-labelledby="heading-su-dung">
           <h2 id="heading-su-dung">Hướng dẫn sử dụng, bảo quản &amp; tái chế</h2>
           <div class="care-grid">
-            <div class="care-block">
-              <h3>Cách sử dụng</h3>
-              ${renderBulletList(product.careAndSustainability?.usage)}
-            </div>
-            <div class="care-block">
-              <h3>Bảo quản</h3>
-              ${renderBulletList(product.careAndSustainability?.storage)}
-            </div>
-            <div class="care-block">
-              <h3>Phân loại &amp; Tái chế bao bì</h3>
-              ${renderBulletList(product.careAndSustainability?.recycling)}
-            </div>
+            ${
+              care.usage?.length
+                ? `<div class="care-block"><h3>Cách sử dụng</h3>${renderBulletList(care.usage)}</div>`
+                : ''
+            }
+            ${
+              care.storage?.length
+                ? `<div class="care-block"><h3>Bảo quản</h3>${renderBulletList(care.storage)}</div>`
+                : ''
+            }
+            ${
+              care.recycling?.length
+                ? `<div class="care-block"><h3>Phân loại &amp; Tái chế bao bì</h3>${renderBulletList(care.recycling)}</div>`
+                : ''
+            }
           </div>
-        </section>
+        </section>`
+            : ''
+        }
 
         <section class="passport-section" id="lien-he" aria-labelledby="heading-lien-he">
           <h2 id="heading-lien-he">Đơn vị chịu trách nhiệm &amp; Hỗ trợ</h2>
           <dl class="contact-list">
-            <div>
-              <dt>Đơn vị phát hành</dt>
-              <dd>${escapeHtml(product.contact?.company)}</dd>
-            </div>
-            <div>
-              <dt>Địa chỉ</dt>
-              <dd>${escapeHtml(product.contact?.address)}</dd>
-            </div>
-            <div>
-              <dt>Hotline</dt>
-              <dd><a href="tel:${escapeHtml((product.contact?.hotline || '').replaceAll(/\s+/g, ''))}">${escapeHtml(product.contact?.hotline)}</a></dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:${escapeHtml(product.contact?.email)}">${escapeHtml(product.contact?.email)}</a></dd>
-            </div>
-            <div>
-              <dt>Website</dt>
-              <dd><a href="${escapeHtml(product.contact?.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(product.contact?.website)}</a></dd>
-            </div>
+            ${contactRows.join('')}
           </dl>
           ${
             product.contact?.supportNote
@@ -462,7 +529,7 @@ function bindQrModal(product) {
     const defaultUrl = buildPassportUrl(product.id, siteConfig.publicBaseUrl);
     urlInput.value = defaultUrl;
     if (qrProductLabel) {
-      qrProductLabel.textContent = `${product.name} (${product.id})`;
+      qrProductLabel.textContent = `${product.name} · ${siteConfig.brandName} (${product.id})`;
     }
     renderQrForUrl(defaultUrl);
     dialog.showModal();

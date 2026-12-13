@@ -1,16 +1,12 @@
 /**
- * Dữ liệu Hộ chiếu số sản phẩm (Digital Product Passport).
- * Khi bạn có hình ảnh và thông tin thật, chỉ cần cập nhật tệp này
- * và đặt ảnh vào thư mục assets/images/.
+ * Dữ liệu Hộ chiếu số sản phẩm (Digital Product Passport) — Phù Sa Đỏ.
  */
 
 export const siteConfig = {
-  brandName: 'Tên thương hiệu của bạn',
+  brandName: 'Phù Sa Đỏ',
   passportSystemName: 'Hộ chiếu số sản phẩm',
-  /** Đổi thành false sau khi bạn đã thay toàn bộ dữ liệu mẫu bằng thông tin thật */
-  showDemoBanner: true,
-  demoBannerText:
-    'Đây là thông tin và khung ảnh mẫu. Bạn có thể gửi ảnh cùng chi tiết sản phẩm để thay vào đây bất cứ lúc nào.',
+  showDemoBanner: false,
+  demoBannerText: '',
   /** Địa chỉ GitHub Pages công khai dùng để tạo mã QR cho thiết bị khác quét */
   publicBaseUrl: 'https://tadung221107-crypto.github.io/ho-chieu-san-pham/'
 };
@@ -21,135 +17,74 @@ export const products = [
     status: {
       verified: true,
       label: 'Sản phẩm chính hãng · Đã xác thực',
-      verifiedDate: '12/12/2026'
+      verifiedDate: '14/12/2026'
     },
-    name: 'Tên sản phẩm mẫu',
-    subtitle: 'Mô tả ngắn gọn điểm nổi bật hoặc dòng sản phẩm của bạn (1–2 câu dễ hiểu cho người quét mã QR).',
-    category: 'Nhóm sản phẩm',
+    name: 'Tôm khô',
+    subtitle:
+      'Tôm đất thiên nhiên Cà Mau đóng hũ thủy tinh 100g, giữ trọn vị ngọt tự nhiên của đặc sản miền Tây.',
+    category: 'Phù Sa Đỏ · Đặc sản Cà Mau',
     summary:
-      'Đoạn giới thiệu ngắn về sản phẩm: công dụng chính, giá trị cốt lõi, nguồn nguyên liệu và cam kết minh bạch thông tin từ đơn vị sản xuất đến tay người tiêu dùng.',
+      'Tôm khô Phù Sa Đỏ được chế biến từ nguồn tôm đất thiên nhiên Cà Mau kết hợp muối và gia vị vừa vặn, đóng gói trong hũ thủy tinh khối lượng 100g giúp bảo quản tốt và dễ dàng tra cứu minh bạch thông tin qua mã QR.',
     quickFacts: [
       { label: 'Mã hộ chiếu', value: 'DPP-VN-2026-0001', mono: true },
       { label: 'Số lô sản xuất', value: 'LO-2026-01', mono: true },
-      { label: 'Xuất xứ', value: 'Việt Nam' },
-      { label: 'Ngày sản xuất', value: '01/12/2026' },
-      { label: 'Hạn sử dụng / Bảo hành', value: '12 tháng' },
-      { label: 'Quy cách', value: 'Đang cập nhật' }
+      { label: 'Xuất xứ', value: 'Tỉnh Cà Mau, Việt Nam' },
+      { label: 'Khối lượng', value: '100g' },
+      { label: 'Quy cách', value: 'Hũ thủy tinh' },
+      { label: 'Hạn sử dụng', value: '18–24 tháng' }
     ],
     gallery: [
       {
-        src: './assets/images/placeholder-main.svg',
-        alt: 'Ảnh chính của sản phẩm (khung chờ thay ảnh thật)',
-        caption: 'Ảnh chính sản phẩm — thay bằng tệp ảnh thật trong assets/images/'
+        src: './assets/images/san-pham-chinh.jpg',
+        alt: 'Ảnh chính sản phẩm Tôm khô Phù Sa Đỏ hũ thủy tinh 100g',
+        caption: 'Ảnh chính sản phẩm — Tôm khô Phù Sa Đỏ (hũ thủy tinh 100g)'
       },
       {
-        src: './assets/images/placeholder-detail.svg',
-        alt: 'Ảnh cận cảnh chi tiết sản phẩm (khung chờ thay ảnh thật)',
-        caption: 'Ảnh cận cảnh kết cấu, tem nhãn hoặc chất liệu sản phẩm'
+        src: './assets/images/can-canh.jpg',
+        alt: 'Ảnh cận cảnh Tôm khô Phù Sa Đỏ từ tôm đất thiên nhiên Cà Mau',
+        caption: 'Ảnh cận cảnh — Tôm đất thiên nhiên Cà Mau'
       },
       {
-        src: './assets/images/placeholder-packaging.svg',
-        alt: 'Ảnh bao bì và vị trí mã QR (khung chờ thay ảnh thật)',
-        caption: 'Ảnh bao bì nguyên vẹn và vị trí in mã QR truy xuất'
+        src: './assets/images/bao-bi.jpg',
+        alt: 'Ảnh bao bì nhãn sản phẩm Tôm khô Phù Sa Đỏ',
+        caption: 'Ảnh bao bì — Thiết kế nhãn sản phẩm Tôm khô Phù Sa Đỏ'
       }
     ],
     specifications: [
-      { label: 'Tên thương mại', value: 'Tên sản phẩm mẫu' },
-      { label: 'Mã SKU / GTIN', value: '893-XXXX-XXXXXX' },
-      { label: 'Khối lượng / Kích thước', value: 'Đang cập nhật' },
-      { label: 'Đơn vị sản xuất', value: 'Tên cơ sở / doanh nghiệp của bạn' },
-      { label: 'Địa điểm sản xuất', value: 'Tỉnh / Thành phố, Việt Nam' },
-      { label: 'Tiêu chuẩn áp dụng', value: 'TCCS / ISO (cập nhật theo thực tế)' }
+      { label: 'Khối lượng', value: '100g' },
+      { label: 'Địa điểm sản xuất', value: 'Tỉnh Cà Mau, Việt Nam' },
+      { label: 'Tiêu chuẩn áp dụng', value: 'ISO' }
     ],
     materials: {
-      intro: 'Bảng minh bạch thành phần hoặc vật liệu chính cấu thành sản phẩm và nguồn gốc cung ứng.',
+      intro: 'Thông tin minh bạch tỷ lệ thành phần trong sản phẩm Tôm khô Phù Sa Đỏ.',
       items: [
         {
-          name: 'Thành phần / Vật liệu chính',
-          percent: 70,
-          origin: 'Nguồn cung nội địa (cập nhật tên vùng)',
-          note: 'Mô tả ngắn về đặc tính hoặc chứng nhận an toàn của nguyên liệu.'
+          name: 'Tôm đất thiên nhiên',
+          percent: 95,
+          origin: 'Tôm Cà Mau',
+          note: 'Tôm đất thiên nhiên chiếm 95%.'
         },
         {
-          name: 'Thành phần / Vật liệu phụ trợ',
-          percent: 22,
-          origin: 'Nguồn cung đạt chuẩn',
-          note: 'Vai trò trong công thức hoặc cấu tạo sản phẩm.'
-        },
-        {
-          name: 'Bao bì bảo vệ sản phẩm',
-          percent: 8,
-          origin: 'Vật liệu có thể tái chế',
-          note: 'Thiết kế giảm thiểu rác thải nhựa dùng một lần.'
+          name: 'Muối và gia vị',
+          percent: 5,
+          origin: '',
+          note: 'Vật liệu phụ trợ là muối và gia vị chiếm 5%.'
         }
       ],
-      safetyNote: 'Lưu ý an toàn / dị ứng (nếu có): cập nhật theo đặc thù sản phẩm của bạn.'
+      safetyNote:
+        'Lưu ý an toàn / dị ứng: Không sử dụng nếu dị ứng với các thành phần trong sản phẩm.'
     },
-    journey: [
-      {
-        date: '15/11/2026',
-        stage: 'Tuyển chọn nguyên liệu',
-        location: 'Vùng nguyên liệu / Nhà cung cấp',
-        detail: 'Kiểm tra chất lượng đầu vào, ghi nhận mã lô nguyên liệu trước khi đưa vào sản xuất.'
-      },
-      {
-        date: '25/11/2026',
-        stage: 'Sản xuất & Gia công',
-        location: 'Cơ sở sản xuất chính',
-        detail: 'Thực hiện theo quy trình chuẩn hóa và lưu nhật ký sản xuất cho từng lô hàng.'
-      },
-      {
-        date: '30/11/2026',
-        stage: 'Kiểm định chất lượng',
-        location: 'Bộ phận QC / Đơn vị kiểm nghiệm',
-        detail: 'Đánh giá cảm quan, thông số kỹ thuật và các chỉ tiêu an toàn trước khi xuất xưởng.'
-      },
-      {
-        date: '01/12/2026',
-        stage: 'Đóng gói & Phát hành hộ chiếu số',
-        location: 'Xưởng đóng gói',
-        detail: 'Gắn mã QR định danh lên từng sản phẩm để người dùng tra cứu minh bạch.'
-      }
-    ],
-    certificates: [
-      {
-        title: 'Giấy chứng nhận chất lượng / An toàn',
-        issuer: 'Đơn vị cấp chứng nhận',
-        code: 'CN-2026-XXXX',
-        validUntil: '12/2028',
-        image: './assets/images/placeholder-certificate.svg',
-        note: 'Thay bằng ảnh chụp hoặc bản scan chứng nhận thực tế.'
-      },
-      {
-        title: 'Phiếu kết quả kiểm nghiệm lô hàng',
-        issuer: 'Trung tâm kiểm nghiệm',
-        code: 'KN-2026-XXXX',
-        validUntil: 'Theo lô LO-2026-01',
-        image: './assets/images/placeholder-certificate.svg',
-        note: 'Giúp người tiêu dùng yên tâm kiểm chứng minh bạch.'
-      }
-    ],
-    careAndSustainability: {
-      usage: [
-        'Hướng dẫn sử dụng bước 1 (sẽ cập nhật theo đúng sản phẩm của bạn).',
-        'Hướng dẫn sử dụng bước 2 để đạt hiệu quả tối ưu và bền lâu.'
-      ],
-      storage: [
-        'Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.',
-        'Đóng kín bao bì sau khi sử dụng (hoặc hướng dẫn vệ sinh/bảo dưỡng phù hợp).'
-      ],
-      recycling: [
-        'Tách riêng phần vỏ hộp giấy và bao bì nhựa/thủy tinh trước khi bỏ vào thùng phân loại.',
-        'Khuyến khích tái sử dụng bao bì hoặc mang đến điểm thu gom tái chế tại địa phương.'
-      ]
-    },
+    journey: [],
+    certificates: [],
+    certificatesNotice: 'Sẽ được bổ sung khi phát hành ra thị trường.',
+    careAndSustainability: null,
     contact: {
-      company: 'Tên đơn vị sản xuất / phân phối của bạn',
-      address: 'Địa chỉ cơ sở hoặc văn phòng của bạn',
-      hotline: '0900 000 000',
-      email: 'lienhe@tenmiencuaban.vn',
-      website: 'https://tenmiencuaban.vn',
-      supportNote: 'Nếu cần xác minh sản phẩm hoặc phản hồi chất lượng, vui lòng liên hệ kèm mã hộ chiếu ở trên.'
+      company: 'Doanh nghiệp Phù Sa Đỏ',
+      hotline: '0969 517 304',
+      email: 'phusado@gmail.com',
+      website: 'https://phusado.vn',
+      supportNote:
+        'Nếu cần xác minh sản phẩm hoặc phản hồi chất lượng, vui lòng liên hệ kèm mã hộ chiếu ở trên.'
     }
   }
 ];

@@ -268,7 +268,7 @@ a:hover {
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background-color: var(--bg-subtle);
+  background-color: #f4eee6;
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -276,7 +276,7 @@ a:hover {
 .gallery__zoom-trigger img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .gallery__caption {
@@ -296,7 +296,7 @@ a:hover {
   padding: 0;
   border: 2px solid var(--border);
   border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
+  background-color: #f4eee6;
   overflow: hidden;
   cursor: pointer;
   transition: border-color 140ms ease;
@@ -704,6 +704,15 @@ a:hover {
   color: var(--ink-muted);
 }
 
+.pending-notice {
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
 /* Care & Sustainability */
 .care-grid {
   display: grid;
@@ -976,7 +985,7 @@ a:hover {
   }
 
   .gallery__zoom-trigger img {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
   .section-nav {
