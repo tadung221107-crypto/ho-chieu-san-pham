@@ -81,7 +81,7 @@ export const products = [
     contact: {
       company: 'Doanh nghiệp Phù Sa Đỏ',
       hotline: '0969 517 304',
-      email: 'phusado@gmail.com',
+      email: 'phusado2026@gmail.com',
       website: 'https://phusado.vn',
       supportNote:
         'Nếu cần xác minh sản phẩm hoặc phản hồi chất lượng, vui lòng liên hệ kèm mã hộ chiếu ở trên.'
