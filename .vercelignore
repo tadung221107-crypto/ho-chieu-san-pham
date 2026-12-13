@@ -1,0 +1,11 @@
+.agents
+.github
+.git
+.gitignore
+.nojekyll
+GEMINI.md
+README.md
+package.json
+scripts
+_site
+node_modules

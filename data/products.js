@@ -7,8 +7,8 @@ export const siteConfig = {
   passportSystemName: 'Hộ chiếu số sản phẩm',
   showDemoBanner: false,
   demoBannerText: '',
-  /** Địa chỉ GitHub Pages công khai dùng để tạo mã QR cho thiết bị khác quét */
-  publicBaseUrl: 'https://tadung221107-crypto.github.io/tomkhoPhuSaDo/'
+  /** Địa chỉ công khai dùng để tạo mã QR cho thiết bị khác quét */
+  publicBaseUrl: 'https://tomkhophusado.vercel.app/'
 };
 
 export const products = [

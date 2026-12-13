@@ -1,5 +1,9 @@
 .DS_Store
 Thumbs.db
 _site/
+.vercel/
 node_modules/
 *.log
+
+.vercel
+.env*
