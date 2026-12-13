@@ -8,7 +8,7 @@ export const siteConfig = {
   showDemoBanner: false,
   demoBannerText: '',
   /** Địa chỉ GitHub Pages công khai dùng để tạo mã QR cho thiết bị khác quét */
-  publicBaseUrl: 'https://tadung221107-crypto.github.io/ho-chieu-san-pham/'
+  publicBaseUrl: 'https://tadung221107-crypto.github.io/tomkhoPhuSaDo/'
 };
 
 export const products = [
